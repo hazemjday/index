@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch 22 — From Campus to Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CATCH 22 — DESIGN SYSTEM
+   Palette: Deep Navy + Sky Blue + White + Amber accent + Coral
+   Fonts: Clash Display (headings) + Bricolage Grotesque (body)
+============================================================ */
+:root {
+  --navy:       #0a1628;
+  --navy2:      #0f2044;
+  --navy3:      #162850;
+  --blue:       #1e6fff;
+  --blue2:      #3d84ff;
+  --blue3:      #6ba3ff;
+  --sky:        #e8f1ff;
+  --sky2:       #dceaff;
+  --white:      #ffffff;
+  --offwhite:   #f7f9fd;
+  --amber:      #f59e0b;
+  --amber2:     #fbbf24;
+  --coral:      #ff5f6d;
+  --mint:       #10b981;
+  --slate:      #64748b;
+  --slate2:     #94a3b8;
+  --border:     #dbe4f0;
+  --border2:    #c8d8f0;
+  --shadow:     0 4px 24px rgba(30,111,255,0.1);
+  --shadow2:    0 8px 40px rgba(10,22,40,0.12);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1,h2,h3,h4,h5 {
+  font-family: 'Clash Display', sans-serif;
+  line-height: 1.1;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background: var(--sky); }
+::-webkit-scrollbar-thumb { background: var(--blue3); border-radius: 3px; }
+
+/* ===================== NAV ===================== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; text-decoration: none;
+}
+.logo-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.logo-mark::before {
+  content: '22';
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700; font-size: 14px; color: var(--amber);
+  position: relative; z-index: 1;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute; top: -50%; right: -50%;
+  width: 80%; height: 80%; border-radius: 50%;
+  background: rgba(30,111,255,0.3);
+}
+.logo-name {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700; font-size: 20px; color: var(--navy);
+  letter-spacing: -0.5px;
+}
+.logo-name span { color: var(--blue); }
+
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-link {
+  font-size: 14px; font-weight: 500; color: var(--slate);
+  cursor: pointer; transition: color .2s;
+  background: none; border: none; font-family: inherit;
+}
+.nav-link:hover { color: var(--blue); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 10px; font-size: 14px;
+  font-weight: 600; cursor: pointer; border: none;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: all .2s; text-decoration: none; letter-spacing: -0.2px;
+}
+.btn-primary { background: var(--blue); color: white; }
+.btn-primary:hover { background: #1460e8; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(30,111,255,.35); }
+.btn-navy { background: var(--navy); color: white; }
+.btn-navy:hover { background: var(--navy2); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--border2); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--sky); }
+.btn-white { background: white; color: var(--blue); }
+.btn-white:hover { background: var(--sky); }
+.btn-amber { background: var(--amber); color: var(--navy); }
+.btn-amber:hover { background: var(--amber2); transform: translateY(-1px); }
+.btn-sm { padding: 7px 16px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 14px 34px; font-size: 16px; border-radius: 12px; }
+.btn-xl { padding: 18px 44px; font-size: 17px; border-radius: 14px; }
+
+/* ===================== PAGES ===================== */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ===================== LANDING ===================== */
+#page-landing { padding-top: 68px; }
+
+/* HERO */
+.hero {
+  min-height: calc(100vh - 68px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 40px 60px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--navy) 0%, #0d1f40 50%, #0a2255 100%);
+}
+
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-blur1 {
+  position: absolute; top: -120px; left: -120px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(30,111,255,0.25), transparent 70%);
+  pointer-events: none;
+}
+.hero-blur2 {
+  position: absolute; bottom: -80px; right: -80px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  background: rgba(30,111,255,0.2); border: 1px solid rgba(30,111,255,0.4);
+  font-size: 12px; font-weight: 600; color: var(--blue3);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 28px; animation: fadeUp .6s ease both;
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue3); animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 700; letter-spacing: -3px; color: white;
+  max-width: 900px; animation: fadeUp .6s .1s ease both;
+}
+.hero h1 .c22 {
+  color: var(--amber); position: relative; display: inline-block;
+}
+.hero h1 .c22::after {
+  content: ''; position: absolute; bottom: 4px; left: 0; right: 0;
+  height: 3px; background: var(--amber); border-radius: 2px;
+  animation: slideIn .8s .7s ease both;
+}
+@keyframes slideIn { from{width:0} to{width:100%} }
+
+.hero-sub {
+  font-size: 19px; color: rgba(255,255,255,.65); max-width: 520px;
+  margin-top: 20px; animation: fadeUp .6s .2s ease both;
+  font-weight: 400;
+}
+
+.hero-ctas {
+  display: flex; gap: 14px; margin-top: 40px;
+  animation: fadeUp .6s .3s ease both; flex-wrap: wrap; justify-content: center;
+}
+
+.hero-stats {
+  display: flex; gap: 56px; margin-top: 72px;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,.1);
+  animation: fadeUp .6s .4s ease both;
+}
+.hstat { text-align: center; }
+.hstat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 34px; font-weight: 700; color: white;
+}
+.hstat-num span { color: var(--amber); }
+.hstat-lbl { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+/* SECTIONS */
+.section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--blue); letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.section-eyebrow::before { content:'//'; opacity:.5; }
+.section-title {
+  font-size: clamp(30px, 5vw, 52px); font-weight: 700;
+  letter-spacing: -1.5px; margin-bottom: 14px; color: var(--navy);
+}
+.section-sub { font-size: 17px; color: var(--slate); max-width: 520px; line-height: 1.7; }
+
+/* CARDS */
+.card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  transition: all .25s; box-shadow: 0 2px 12px rgba(10,22,40,.06);
+}
+.card:hover { border-color: var(--blue3); box-shadow: var(--shadow); transform: translateY(-3px); }
+
+/* STEP CARDS */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; margin-top: 56px; }
+.step-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 18px; padding: 30px;
+  transition: all .3s; position: relative; overflow: hidden;
+}
+.step-card::before {
+  content:''; position: absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--blue), var(--blue3));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.step-card:hover::before { transform: scaleX(1); }
+.step-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.step-n {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--blue); letter-spacing: 2px; margin-bottom: 14px;
+}
+.step-ico {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--sky); display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 16px;
+}
+.step-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--navy); }
+.step-card p { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+/* FEATURES SPLIT */
+.features-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; margin-top: 56px; border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.fpanel { background: white; padding: 48px; }
+.fpanel.navy { background: var(--navy); }
+.fpanel-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; margin-bottom: 22px;
+}
+.fpanel-badge.s { background: var(--sky); color: var(--blue); }
+.fpanel-badge.c { background: rgba(30,111,255,.15); color: var(--blue3); }
+.fpanel h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.fpanel.navy h3 { color: white; }
+.fpanel p { color: var(--slate); line-height: 1.6; margin-bottom: 28px; }
+.fpanel.navy p { color: rgba(255,255,255,.6); }
+.flist { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.flist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--slate); }
+.fpanel.navy .flist li { color: rgba(255,255,255,.7); }
+.flist li::before { content: '→'; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* PROJECTS DEMO */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 20px; margin-top: 48px; }
+.proj-card {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 18px; overflow: hidden; cursor: pointer;
+  transition: all .25s;
+}
+.proj-card:hover { border-color: var(--blue); box-shadow: var(--shadow); transform: translateY(-3px); }
+.proj-top { padding: 24px 24px 18px; }
+.proj-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.company-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--slate2); background: var(--offwhite); padding: 3px 10px; border-radius: 6px;
+}
+.proj-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+}
+.pb-active { background: rgba(16,185,129,.1); color: var(--mint); }
+.pb-hot { background: rgba(245,158,11,.1); color: var(--amber); }
+.pb-new { background: rgba(30,111,255,.1); color: var(--blue); }
+.proj-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--navy); line-height: 1.3; }
+.proj-card p { font-size: 13px; color: var(--slate); line-height: 1.6; }
+.proj-skills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.skill-chip {
+  padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+  background: var(--sky); color: var(--blue);
+  border: 1px solid var(--border2);
+}
+.skill-chip.earn { background: rgba(245,158,11,.1); color: #c57d00; border-color: rgba(245,158,11,.3); }
+.skill-chip.earn::before { content: '+'; }
+.proj-footer {
+  padding: 14px 24px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.proj-pts { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--blue); }
+.proj-dl { font-size: 12px; color: var(--slate2); }
+
+/* LEADERBOARD */
+.lb-wrap {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow2); margin-top: 48px;
+}
+.lb-head {
+  padding: 20px 28px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--navy);
+}
+.lb-head h3 { font-size: 16px; font-weight: 600; color: white; }
+.lb-tabs { display: flex; gap: 4px; }
+.lb-tab {
+  padding: 5px 14px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s; color: rgba(255,255,255,.5);
+  background: none; border: none; font-family: inherit;
+}
+.lb-tab.active { background: rgba(255,255,255,.1); color: white; }
+
+.lb-cols {
+  display: grid; grid-template-columns: 52px 1fr 100px 140px 80px 80px;
+  padding: 10px 24px; background: var(--offwhite);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 700; color: var(--slate2);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.lb-row {
+  display: grid; grid-template-columns: 52px 1fr 100px 140px 80px 80px;
+  padding: 14px 24px; border-bottom: 1px solid var(--border);
+  align-items: center; transition: background .15s;
+}
+.lb-row:hover { background: var(--offwhite); }
+.lb-row:last-child { border-bottom: none; }
+.lb-row.me { background: rgba(30,111,255,.04); border-left: 3px solid var(--blue); }
+
+.rank-pill {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: 14px;
+}
+.r1 { background: rgba(245,158,11,.15); color: var(--amber); }
+.r2 { background: rgba(100,116,139,.12); color: #64748b; }
+.r3 { background: rgba(180,100,40,.12); color: #b46428; }
+.rn { background: var(--sky); color: var(--slate); }
+
+.lb-user .uname { font-weight: 600; font-size: 14px; font-family: 'JetBrains Mono', monospace; }
+.lb-user .usub { font-size: 11px; color: var(--slate2); margin-top: 2px; }
+.lb-pts-val { font-family: 'Clash Display', sans-serif; font-weight: 700; color: var(--blue); font-size: 16px; }
+.lb-streak { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--amber); }
+.lb-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge-pill {
+  padding: 3px 9px; border-radius: 100px; font-size: 10px; font-weight: 700;
+}
+.bp-gold { background: rgba(245,158,11,.15); color: #b07a00; }
+.bp-blue { background: rgba(30,111,255,.1); color: var(--blue); }
+.bp-mint { background: rgba(16,185,129,.1); color: var(--mint); }
+.bp-coral { background: rgba(255,95,109,.1); color: var(--coral); }
+
+/* STREAK WIDGET */
+.streak-bar {
+  display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; margin-top: 12px;
+}
+.streak-day {
+  height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; transition: all .2s;
+}
+.sd-done { background: var(--blue); color: white; }
+.sd-today { background: var(--amber); color: var(--navy); animation: pulseBg 1.5s infinite; }
+.sd-empty { background: var(--sky); color: var(--slate2); }
+@keyframes pulseBg { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+/* PARTNERS */
+.partners-section {
+  background: var(--navy); padding: 80px 48px;
+}
+.partners-inner { max-width: 1200px; margin: 0 auto; }
+.partners-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 16px; margin-top: 48px;
+}
+.partner-card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px; padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all .2s;
+}
+.partner-card:hover { background: rgba(255,255,255,.1); border-color: var(--blue3); transform: translateY(-2px); }
+.partner-logo {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.partner-name { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: 16px; color: white; }
+.partner-type { font-size: 12px; color: var(--blue3); }
+.partner-city { font-size: 12px; color: rgba(255,255,255,.4); display: flex; align-items: center; gap: 4px; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,.07);
+  padding: 60px 48px 36px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; gap: 40px; flex-wrap: wrap; }
+.footer-brand .tagline { font-size: 13px; color: rgba(255,255,255,.4); margin-top: 10px; max-width: 280px; line-height: 1.7; }
+.footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
+.footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.55); margin-bottom: 10px; cursor: pointer; transition: color .2s; text-decoration: none; }
+.footer-col a:hover { color: var(--blue3); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,.3); }
+
+/* ==================== MODALS ==================== */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,22,40,.6); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.overlay.open { display: flex; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.modal {
+  background: white; border-radius: 22px; padding: 40px;
+  width: 100%; max-width: 440px; position: relative;
+  animation: slideUp .3s ease; max-height: 90vh; overflow-y: auto;
+}
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:none;opacity:1} }
+
+.modal-x {
+  position: absolute; top: 18px; right: 18px;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--offwhite); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 17px; color: var(--slate);
+  transition: all .2s;
+}
+.modal-x:hover { background: var(--sky); color: var(--blue); }
+
+.modal-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.modal h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+.modal .sub { color: var(--slate); font-size: 14px; margin-bottom: 28px; }
+
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.role-btn {
+  padding: 18px 14px; border-radius: 14px;
+  border: 2px solid var(--border); background: white;
+  cursor: pointer; text-align: center; transition: all .2s;
+}
+.role-btn .ri { font-size: 28px; margin-bottom: 8px; }
+.role-btn .rn { font-weight: 700; font-size: 14px; color: var(--navy); }
+.role-btn .rd { font-size: 12px; color: var(--slate2); margin-top: 3px; }
+.role-btn.sel { border-color: var(--blue); background: var(--sky); }
+
+.fg { margin-bottom: 16px; }
+.fl { font-size: 12px; font-weight: 600; color: var(--slate); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+.fi {
+  width: 100%; padding: 10px 14px;
+  background: var(--offwhite); border: 1.5px solid var(--border);
+  border-radius: 10px; color: var(--navy); font-size: 14px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: border-color .2s; outline: none;
+}
+.fi:focus { border-color: var(--blue); background: white; }
+.fi-area { resize: vertical; min-height: 90px; }
+.fi-select option { background: white; }
+
+.form-divider { text-align: center; color: var(--slate2); font-size: 12px; margin: 18px 0; position: relative; }
+.form-divider::before, .form-divider::after {
+  content: ''; position: absolute; top: 50%; width: calc(50% - 28px); height: 1px; background: var(--border);
+}
+.form-divider::before { left: 0; }
+.form-divider::after { right: 0; }
+.form-foot { text-align: center; font-size: 13px; color: var(--slate); margin-top: 18px; }
+.form-foot span { color: var(--blue); cursor: pointer; font-weight: 600; }
+
+/* ==================== DASHBOARD LAYOUT ==================== */
+.dash {
+  display: flex; min-height: 100vh; padding-top: 68px;
+}
+
+.sidebar {
+  width: 250px; flex-shrink: 0;
+  background: var(--navy); 
+  position: sticky; top: 68px; height: calc(100vh - 68px);
+  overflow-y: auto; display: flex; flex-direction: column;
+  padding: 20px 0;
+}
+
+.sb-section { padding: 0 12px; margin-bottom: 4px; }
+.sb-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  color: rgba(255,255,255,.25); letter-spacing: 2px; text-transform: uppercase;
+  padding: 0 10px; margin: 18px 0 6px;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  cursor: pointer; font-size: 14px; font-weight: 500;
+  color: rgba(255,255,255,.5); transition: all .15s;
+  background: none; border: none; font-family: inherit; width: 100%; text-align: left;
+}
+.sb-item .ico { font-size: 17px; width: 20px; text-align: center; flex-shrink: 0; }
+.sb-item:hover { background: rgba(255,255,255,.06); color: white; }
+.sb-item.active { background: rgba(30,111,255,.25); color: white; }
+.sb-item.active .ico-label { color: var(--blue3); }
+.sb-badge {
+  margin-left: auto; min-width: 20px; height: 20px;
+  background: var(--blue); color: white;
+  border-radius: 100px; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; padding: 0 5px;
+}
+.sb-bottom {
+  margin-top: auto; padding: 16px 12px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.sb-profile {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255,255,255,.06); cursor: pointer;
+}
+.av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), #6ba3ff);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: white; flex-shrink: 0;
+}
+.av.company { background: linear-gradient(135deg, var(--amber), #ff9a3c); }
+.sb-profile .pname { font-size: 13px; font-weight: 600; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-profile .prole { font-size: 11px; color: rgba(255,255,255,.35); }
+
+/* MAIN CONTENT */
+.main { flex: 1; min-width: 0; padding: 32px 36px; background: var(--offwhite); }
+
+/* PANEL SWITCH */
+.dash-panel { display: none; }
+.dash-panel.active { display: block; }
+
+/* PAGE HEADER */
+.ph { margin-bottom: 28px; }
+.ph h1 { font-size: 26px; font-weight: 700; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.5px; }
+.ph p { color: var(--slate); font-size: 15px; }
+
+/* STATS GRID */
+.stats-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 14px; margin-bottom: 24px; }
+.stat-c {
+  background: white; border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; transition: all .2s;
+}
+.stat-c:hover { border-color: var(--blue3); box-shadow: var(--shadow); }
+.stat-ico { font-size: 20px; margin-bottom: 10px; }
+.stat-lbl { font-size: 11px; color: var(--slate2); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.stat-val { font-family: 'Clash Display', sans-serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+.stat-chg { font-size: 12px; color: var(--mint); margin-top: 4px; }
+.stat-chg.neg { color: var(--coral); }
+.stat-val.blue { color: var(--blue); }
+.stat-val.amber { color: var(--amber); }
+
+/* WHITE CARD */
+.wcard { background: white; border: 1px solid var(--border); border-radius: 16px; }
+.wcard-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+}
+.wcard-head h3 { font-size: 15px; font-weight: 600; color: var(--navy); }
+.wcard-body { padding: 22px; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+/* TABLE */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th { text-align: left; font-size: 11px; color: var(--slate2); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.dt td { padding: 13px 16px; font-size: 14px; border-bottom: 1px solid var(--border); }
+.dt tr:last-child td { border-bottom: none; }
+.dt tbody tr:hover td { background: var(--offwhite); }
+
+/* STREAK CARD */
+.streak-card {
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+  border-radius: 16px; padding: 22px; color: white;
+}
+.streak-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.streak-num {
+  font-family: 'Clash Display', sans-serif; font-size: 44px; font-weight: 700;
+  color: var(--amber); line-height: 1;
+}
+.streak-sub { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 4px; }
+.streak-fire { font-size: 36px; }
+.streak-days-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; margin-top: 12px; }
+.sday {
+  height: 30px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+}
+.sd-done { background: var(--blue); color: white; }
+.sd-today { background: var(--amber); color: var(--navy); }
+.sd-miss { background: rgba(255,255,255,.08); color: rgba(255,255,255,.3); }
+.streak-msg { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 12px; text-align: center; }
+
+/* PROGRESS */
+.prog-wrap { margin-bottom: 14px; }
+.prog-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.prog-lbl { font-size: 13px; font-weight: 600; color: var(--navy); }
+.prog-val { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--blue); }
+.prog-bar { height: 7px; background: var(--sky2); border-radius: 100px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue), var(--blue3)); transition: width .8s ease; }
+
+/* CHARTS */
+.bar-chart-wrap { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+.bar-c { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--blue), var(--blue3)); opacity: .75; transition: opacity .2s; cursor: pointer; position: relative; }
+.bar-c:hover { opacity: 1; }
+.bar-c::after { content: attr(data-v); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; font-family: 'JetBrains Mono', monospace; color: var(--slate2); white-space: nowrap; }
+.bar-lbls { display: flex; gap: 8px; margin-top: 6px; }
+.bar-lbl { flex: 1; text-align: center; font-size: 10px; color: var(--slate2); font-family: 'JetBrains Mono', monospace; }
+
+/* UNLOCK CARD */
+.unlock-btn-big {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px; font-size: 13px;
+  font-weight: 700; cursor: pointer; border: none;
+  background: linear-gradient(135deg, var(--amber), #ff9a3c); color: var(--navy);
+  transition: all .2s; font-family: inherit;
+}
+.unlock-btn-big:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(245,158,11,.35); }
+
+/* TOAST */
+.toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: white; border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px 18px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; min-width: 280px;
+  box-shadow: var(--shadow2); animation: toastIn .3s ease;
+  cursor: pointer; color: var(--navy);
+}
+@keyframes toastIn { from{transform:translateX(110%);opacity:0} to{transform:none;opacity:1} }
+.toast-s { border-left: 3px solid var(--mint); }
+.toast-e { border-left: 3px solid var(--coral); }
+.toast-i { border-left: 3px solid var(--blue); }
+
+/* MISC */
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-8 { margin-bottom: 32px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.flex { display: flex; }
+.flex-c { display: flex; align-items: center; }
+.flex-b { display: flex; align-items: center; justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.w100 { width: 100%; }
+.txt-muted { color: var(--slate); }
+.txt-sm { font-size: 13px; }
+.txt-xs { font-size: 12px; }
+.reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* PROJECT DETAIL OVERLAY */
+.proj-detail-modal { max-width: 600px; }
+.skills-earn-wrap { margin: 16px 0; }
+.skills-earn-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.skills-earn-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.skill-earn-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+  background: rgba(30,111,255,.08); color: var(--blue);
+  border: 1px solid rgba(30,111,255,.2);
+}
+.skill-earn-chip .sei { font-size: 15px; }
+
+/* CODE EDITOR */
+.editor-wrap { background: var(--navy); border-radius: 14px; overflow: hidden; }
+.editor-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 16px; background: var(--navy2); border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.editor-dots-row { display: flex; gap: 5px; }
+.edot { width: 11px; height: 11px; border-radius: 50%; }
+.edot-r { background: #ff5f56; } .edot-y { background: #ffbd2e; } .edot-g { background: #27c93f; }
+.editor-fn { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(255,255,255,.3); }
+.editor-ta {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8;
+  padding: 18px; background: var(--navy); color: #e2e8f0;
+  border: none; outline: none; resize: none; width: 100%; min-height: 240px;
+}
+
+/* STATUS */
+.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.sd-green { background: var(--mint); }
+.sd-amber { background: var(--amber); }
+.sd-red { background: var(--coral); }
+.sd-blue { background: var(--blue); }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero h1 { font-size: 40px; letter-spacing: -1px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .features-split { grid-template-columns: 1fr; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; overflow-x: auto; padding: 8px; }
+  .dash { flex-direction: column; }
+  .lb-cols, .lb-row { grid-template-columns: 40px 1fr 70px 60px; }
+  .lb-cols > *:nth-child(n+5), .lb-row > *:nth-child(n+5) { display: none; }
+  .section { padding: 60px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<nav>
+  <a class="nav-logo" onclick="showPage('landing')">
+    <div class="logo-mark"></div>
+    <span class="logo-name">Catch <span>22</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollTo('how')">How it works</button>
+    <button class="nav-link" onclick="scrollTo('projects-section')">Projects</button>
+    <button class="nav-link" onclick="scrollTo('leaderboard-section')">Leaderboard</button>
+    <button class="nav-link" onclick="scrollTo('partners-section')">Partners</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-outline btn-sm" onclick="openM('login')">Log in</button>
+    <button class="btn btn-navy btn-sm" onclick="openM('signup')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- ============================== LANDING ============================== -->
+<div id="page-landing" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-blur1"></div>
+    <div class="hero-blur2"></div>
+    <div class="hero-eyebrow"><div class="dot"></div>Beta · 2,400+ Students · 94 Companies</div>
+    <h1>You need experience<br>to get a job. Get a job<br>to get <span class="c22">experience.</span></h1>
+    <p class="hero-sub">We break the cycle. Solve real industry challenges, earn skills, rank up, and get discovered by top companies.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-white btn-xl" onclick="openM('signup')">🎓 I'm a Student</button>
+      <button class="btn btn-amber btn-xl" onclick="openM('signup')">🏢 Post a Challenge</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num"><span>2</span>,400+</div><div class="hstat-lbl">Students</div></div>
+      <div class="hstat"><div class="hstat-num"><span>186</span></div><div class="hstat-lbl">Projects</div></div>
+      <div class="hstat"><div class="hstat-num"><span>94</span></div><div class="hstat-lbl">Companies</div></div>
+      <div class="hstat"><div class="hstat-num"><span>12</span></div><div class="hstat-lbl">Training Centers</div></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section reveal" id="how">
+    <div class="section-eyebrow">Process</div>
+    <h2 class="section-title">How Catch 22 works</h2>
+    <p class="section-sub">A meritocratic ecosystem that rewards skill, not pedigree.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-n">01</div>
+        <div class="step-ico">🏢</div>
+        <h3>Companies Post Challenges</h3>
+        <p>Anonymous companies post real-world problems with datasets, clear criteria, and reward points.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-n">02</div>
+        <div class="step-ico">💻</div>
+        <h3>Students Compete & Learn</h3>
+        <p>Submit code, data analysis, or business strategy. Each project teaches specific, verifiable skills.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-n">03</div>
+        <div class="step-ico">🏆</div>
+        <h3>Rank Up & Earn Skills</h3>
+        <p>Every submission earns points, unlocks skill badges, and builds a verified public portfolio.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-n">04</div>
+        <div class="step-ico">🔓</div>
+        <h3>Get Discovered</h3>
+        <p>Companies browse your anonymous profile and pay to unlock your real identity to contact you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT / COMPANY SPLIT -->
+  <section class="section reveal" style="padding-top:0">
+    <div class="section-eyebrow">Who benefits</div>
+    <h2 class="section-title">Built for both sides</h2>
+    <div class="features-split">
+      <div class="fpanel">
+        <div class="fpanel-badge s">🎓 For Students</div>
+        <h3>Stop collecting degrees. Start showing skills.</h3>
+        <p>Work on challenges from real companies. Every project earns you verifiable badges that prove you can do the job — not just study for it.</p>
+        <ul class="flist">
+          <li>Access 180+ real industry challenges</li>
+          <li>Earn skill badges (Python, SQL, ML, Strategy…)</li>
+          <li>Build a verified portfolio companies trust</li>
+          <li>Keep a daily streak for extra bonus points</li>
+          <li>Get contacted directly by companies — 100% free</li>
+        </ul>
+        <button class="btn btn-primary mt-6" onclick="demoLogin('student')">Try Student Demo →</button>
+      </div>
+      <div class="fpanel navy">
+        <div class="fpanel-badge c">🏢 For Companies</div>
+        <h3>Hire on merit, not resumes.</h3>
+        <p>See who can actually do the work before spending a single dollar on interviews. Talent is anonymous until you pay to unlock it.</p>
+        <ul class="flist">
+          <li>Post challenges — get dozens of real solutions</li>
+          <li>View performance anonymously, zero bias</li>
+          <li>See skill tags, scores, streak commitment</li>
+          <li>Pay 150DT to unlock identity & contact info</li>
+          <li>Or subscribe for unlimited monthly unlocks</li>
+        </ul>
+        <button class="btn btn-amber mt-6" onclick="demoLogin('company')">Try Company Demo →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO PROJECTS -->
+  <section class="section reveal" id="projects-section" style="padding-top:0">
+    <div class="section-eyebrow">Live Challenges</div>
+    <h2 class="section-title">Current projects</h2>
+    <p class="section-sub">Each project teaches specific skills. Earn badges as you complete them.</p>
+    <div class="projects-grid">
+
+      <div class="proj-card" onclick="openM('proj1')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">Corp_**82</span>
+            <span class="proj-badge pb-hot">🔥 HOT</span>
+          </div>
+          <h3>Customer Churn Prediction with ML</h3>
+          <p>Build a gradient boosting model on telco data. Achieve F1 > 0.82. Submit Jupyter notebook with SHAP analysis.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">scikit-learn</span>
+            <span class="skill-chip">pandas</span>
+            <span class="skill-chip earn">ML Problem Solver 🤖</span>
+            <span class="skill-chip earn">Data Analyst 📊</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 850 pts</div>
+          <span class="proj-dl">62 submissions · 8 days left</span>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openM('proj2')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">Tech_**55</span>
+            <span class="proj-badge pb-active">Active</span>
+          </div>
+          <h3>Real-time API Backend at Scale</h3>
+          <p>Design a Node.js + Redis WebSocket API handling 10k req/sec. Profile bottlenecks, document architecture decisions.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Node.js</span>
+            <span class="skill-chip">PostgreSQL</span>
+            <span class="skill-chip">Redis</span>
+            <span class="skill-chip earn">Backend Developer 🖥️</span>
+            <span class="skill-chip earn">System Design ⚙️</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 720 pts</div>
+          <span class="proj-dl">48 submissions · 14 days</span>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openM('proj3')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">Fin_**31</span>
+            <span class="proj-badge pb-new">New</span>
+          </div>
+          <h3>MENA Fintech Market Entry Strategy</h3>
+          <p>Analyze the MENA fintech market. Provide a data-backed entry strategy with TAM/SAM analysis and go-to-market plan.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Research</span>
+            <span class="skill-chip">Excel</span>
+            <span class="skill-chip">Presentation</span>
+            <span class="skill-chip earn">Business Strategist 💼</span>
+            <span class="skill-chip earn">Market Research 🔍</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 600 pts</div>
+          <span class="proj-dl">19 submissions · 21 days</span>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openM('proj4')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">Retail_**44</span>
+            <span class="proj-badge pb-hot">🔥 HOT</span>
+          </div>
+          <h3>Dynamic Pricing Optimization Engine</h3>
+          <p>Build a revenue-maximizing pricing model using 3 years of transaction data. Compare rule-based vs ML approaches.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">SQL</span>
+            <span class="skill-chip">statsmodels</span>
+            <span class="skill-chip earn">ML Problem Solver 🤖</span>
+            <span class="skill-chip earn">SQL Expert 🗄️</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 940 pts</div>
+          <span class="proj-dl">37 submissions · 6 days</span>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openM('proj5')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">SaaS_**77</span>
+            <span class="proj-badge pb-active">Active</span>
+          </div>
+          <h3>NLP Sentiment Analysis Pipeline</h3>
+          <p>Build an end-to-end sentiment classification system for product reviews using DistilBERT or equivalent.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">HuggingFace</span>
+            <span class="skill-chip">PyTorch</span>
+            <span class="skill-chip earn">NLP Specialist 🧠</span>
+            <span class="skill-chip earn">ML Problem Solver 🤖</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 1,100 pts</div>
+          <span class="proj-dl">41 submissions · 11 days</span>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openM('proj6')">
+        <div class="proj-top">
+          <div class="proj-meta">
+            <span class="company-tag">Data_**09</span>
+            <span class="proj-badge pb-new">New</span>
+          </div>
+          <h3>Supply Chain Anomaly Detection</h3>
+          <p>Identify anomalies in a 2M-row logistics dataset. Propose a real-time monitoring dashboard design.</p>
+          <div class="proj-skills">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">pandas</span>
+            <span class="skill-chip">Plotly</span>
+            <span class="skill-chip earn">Data Analyst 📊</span>
+            <span class="skill-chip earn">Dashboard Design 📈</span>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-pts">⭐ 780 pts</div>
+          <span class="proj-dl">12 submissions · 18 days</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GLOBAL LEADERBOARD -->
+  <section class="section reveal" id="leaderboard-section" style="padding-top:0">
+    <div class="section-eyebrow">Rankings</div>
+    <h2 class="section-title">Global Leaderboard</h2>
+    <p class="section-sub">Top performers ranked by points. Identity stays hidden until a company pays to reveal it.</p>
+    <div class="lb-wrap">
+      <div class="lb-head">
+        <h3>🏆 Catch 22 — Global Rankings · March 2025</h3>
+        <div class="lb-tabs">
+          <button class="lb-tab active">All Skills</button>
+          <button class="lb-tab">ML / AI</button>
+          <button class="lb-tab">Data</button>
+          <button class="lb-tab">Backend</button>
+        </div>
+      </div>
+      <div class="lb-cols">
+        <div>Rank</div><div>Student</div><div>Points</div><div>Skill Badges</div><div>Streak</div><div>Submissions</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill r1">1</div></div>
+        <div class="lb-user"><div class="uname">ML_9203</div><div class="usub">NLP & ML Expert</div></div>
+        <div class="lb-pts-val">12,480</div>
+        <div class="lb-chips"><span class="badge-pill bp-gold">🏅 Elite</span><span class="badge-pill bp-blue">🤖 ML</span></div>
+        <div class="lb-streak">🔥 28</div>
+        <div class="txt-sm txt-muted">47</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill r2">2</div></div>
+        <div class="lb-user"><div class="uname">Analyst_3892</div><div class="usub">Data & SQL</div></div>
+        <div class="lb-pts-val">10,220</div>
+        <div class="lb-chips"><span class="badge-pill bp-mint">📊 Data</span><span class="badge-pill bp-blue">🗄️ SQL</span></div>
+        <div class="lb-streak">🔥 14</div>
+        <div class="txt-sm txt-muted">39</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill r3">3</div></div>
+        <div class="lb-user"><div class="uname">Strategist_0041</div><div class="usub">Business & Research</div></div>
+        <div class="lb-pts-val">9,750</div>
+        <div class="lb-chips"><span class="badge-pill bp-coral">💼 Strategy</span></div>
+        <div class="lb-streak">🔥 7</div>
+        <div class="txt-sm txt-muted">28</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill rn">4</div></div>
+        <div class="lb-user"><div class="uname">Dev_7241</div><div class="usub">Backend & System Design</div></div>
+        <div class="lb-pts-val">8,900</div>
+        <div class="lb-chips"><span class="badge-pill bp-blue">🖥️ Backend</span><span class="badge-pill bp-blue">⚙️ Sys Design</span></div>
+        <div class="lb-streak">🔥 21</div>
+        <div class="txt-sm txt-muted">31</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill rn">5</div></div>
+        <div class="lb-user"><div class="uname">Code_5517</div><div class="usub">Full Stack</div></div>
+        <div class="lb-pts-val">7,600</div>
+        <div class="lb-chips"><span class="badge-pill bp-blue">⚡ Frontend</span></div>
+        <div class="lb-streak">🔥 5</div>
+        <div class="txt-sm txt-muted">25</div>
+      </div>
+      <div class="lb-row">
+        <div><div class="rank-pill rn">6</div></div>
+        <div class="lb-user"><div class="uname">Data_1188</div><div class="usub">Data Viz & Analytics</div></div>
+        <div class="lb-pts-val">6,430</div>
+        <div class="lb-chips"><span class="badge-pill bp-mint">📈 Dashboard</span></div>
+        <div class="lb-streak">🔥 9</div>
+        <div class="txt-sm txt-muted">22</div>
+      </div>
+      <div class="lb-row" style="background:rgba(30,111,255,.03)">
+        <div style="text-align:center;grid-column:1/-1;padding:14px;font-size:14px;color:var(--slate)">
+          <button class="btn btn-outline btn-sm" onclick="openM('signup')">See full leaderboard — Join free →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <div id="partners-section">
+  <div class="partners-section">
+    <div class="partners-inner">
+      <div class="reveal">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(30,111,255,.7);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">// Centres de Formation Partenaires</div>
+        <h2 style="font-family:'Clash Display',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:white;letter-spacing:-1px;margin-bottom:12px;">Our Training Center Partners</h2>
+        <p style="color:rgba(255,255,255,.5);font-size:16px;max-width:500px;line-height:1.7;">Accredited institutions that use Catch 22 as a practical complement to their programs — students gain real-world portfolio work alongside their studies.</p>
+      </div>
+      <div class="partners-grid reveal">
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(30,111,255,.2);">🎓</div>
+          <div>
+            <div class="partner-name">ESPRIT School</div>
+            <div class="partner-type">Engineering & Technology</div>
+            <div class="partner-city">📍 Tunis, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(16,185,129,.2);">🏛️</div>
+          <div>
+            <div class="partner-name">ISG Tunis</div>
+            <div class="partner-type">Business & Management</div>
+            <div class="partner-city">📍 Tunis, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(245,158,11,.2);">💡</div>
+          <div>
+            <div class="partner-name">GoMyCode</div>
+            <div class="partner-type">Coding Bootcamp</div>
+            <div class="partner-city">📍 Ariana, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(168,85,247,.2);">🔬</div>
+          <div>
+            <div class="partner-name">SupCom</div>
+            <div class="partner-type">Telecom & Digital</div>
+            <div class="partner-city">📍 Ariana, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(255,95,109,.2);">📊</div>
+          <div>
+            <div class="partner-name">IHEC Carthage</div>
+            <div class="partner-type">Commerce & Finance</div>
+            <div class="partner-city">📍 Carthage, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(30,111,255,.2);">🚀</div>
+          <div>
+            <div class="partner-name">Digital Factory</div>
+            <div class="partner-type">Digital Skills & AI</div>
+            <div class="partner-city">📍 Sfax, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo" style="background:rgba(16,185,129,.2);">🌐</div>
+          <div>
+            <div class="partner-name">École Polytechnique</div>
+            <div class="partner-type">Engineering Sciences</div>
+            <div class="partner-city">📍 Sousse, Tunisia</div>
+          </div>
+        </div>
+        <div class="partner-card" style="border-style:dashed;cursor:pointer;align-items:center;justify-content:center;text-align:center;" onclick="openM('signup')">
+          <div style="font-size:28px;margin-bottom:8px;">➕</div>
+          <div class="partner-name" style="font-size:15px;color:rgba(255,255,255,.5);">Become a Partner</div>
+          <div class="partner-type">Apply for partnership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="nav-logo" onclick="showPage('landing')" style="text-decoration:none;">
+            <div class="logo-mark"></div>
+            <span class="logo-name" style="color:white;">Catch <span>22</span></span>
+          </a>
+          <p class="tagline">We break the experience paradox. From Campus to Career — one real project at a time.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <a onclick="scrollTo('projects-section')">Browse Projects</a>
+            <a onclick="scrollTo('leaderboard-section')">Leaderboard</a>
+            <a onclick="openM('signup')">For Students</a>
+            <a onclick="openM('signup')">For Companies</a>
+          </div>
+          <div class="footer-col">
+            <h4>Partners</h4>
+            <a onclick="scrollTo('partners-section')">Training Centers</a>
+            <a>Become a Partner</a>
+            <a>University Program</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a>About</a>
+            <a>Blog</a>
+            <a>Careers</a>
+            <a>Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Catch 22 Technologies. All rights reserved.</p>
+        <p style="color:rgba(255,255,255,.2);">Break the cycle. 🚀</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================== STUDENT DASHBOARD ============================== -->
+<div id="page-student" class="page">
+  <div class="dash">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-section">
+        <button class="sb-item active" onclick="sp('sv-home',this)"><span class="ico">🏠</span> Home</button>
+        <button class="sb-item" onclick="sp('sv-projects',this)"><span class="ico">📁</span> Challenges<span class="sb-badge">6</span></button>
+        <button class="sb-item" onclick="sp('sv-submit',this)"><span class="ico">⬆️</span> Submit Work</button>
+        <button class="sb-item" onclick="sp('sv-leaderboard',this)"><span class="ico">🏆</span> Leaderboard</button>
+        <div class="sb-label">My Account</div>
+        <button class="sb-item" onclick="sp('sv-profile',this)"><span class="ico">👤</span> Profile</button>
+        <button class="sb-item" onclick="sp('sv-portfolio',this)"><span class="ico">💼</span> Portfolio</button>
+        <button class="sb-item" onclick="sp('sv-badges',this)"><span class="ico">🎖️</span> Badges</button>
+        <button class="sb-item" onclick="sp('sv-streak',this)"><span class="ico">🔥</span> Streak</button>
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-profile">
+          <div class="av">AK</div>
+          <div>
+            <div class="pname">Alex Kim</div>
+            <div class="prole">Dev_7241 · Rank #4</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HOME -->
+      <div id="sv-home" class="dash-panel active">
+        <div class="ph">
+          <h1>Welcome back, Alex 👋</h1>
+          <p>You're on a <strong style="color:var(--amber)">21-day streak</strong>. Keep it up — only 7 days until your next bonus!</p>
+        </div>
+
+        <div class="stats-g">
+          <div class="stat-c"><div class="stat-ico">⭐</div><div class="stat-lbl">Total Points</div><div class="stat-val blue">8,900</div><div class="stat-chg">+420 this week</div></div>
+          <div class="stat-c"><div class="stat-ico">🏆</div><div class="stat-lbl">Global Rank</div><div class="stat-val">#4</div><div class="stat-chg">↑ 2 places</div></div>
+          <div class="stat-c"><div class="stat-ico">🔥</div><div class="stat-lbl">Day Streak</div><div class="stat-val amber">21</div><div class="stat-chg">Best: 28 days</div></div>
+          <div class="stat-c"><div class="stat-ico">🎖️</div><div class="stat-lbl">Badges Earned</div><div class="stat-val">5</div><div class="stat-chg">2 more available</div></div>
+          <div class="stat-c"><div class="stat-ico">👁️</div><div class="stat-lbl">Profile Views</div><div class="stat-val">142</div><div class="stat-chg">12 from companies</div></div>
+        </div>
+
+        <div class="two-col mb-6">
+          <!-- STREAK CARD -->
+          <div class="streak-card">
+            <div class="streak-top">
+              <div>
+                <div class="streak-num">21</div>
+                <div class="streak-sub">Day Streak 🔥</div>
+              </div>
+              <div class="streak-fire">🔥</div>
+            </div>
+            <div class="streak-days-grid">
+              <div class="sday sd-done">M</div>
+              <div class="sday sd-done">T</div>
+              <div class="sday sd-done">W</div>
+              <div class="sday sd-done">T</div>
+              <div class="sday sd-done">F</div>
+              <div class="sday sd-done">S</div>
+              <div class="sday sd-today">S</div>
+            </div>
+            <div class="streak-msg">Submit today to keep your streak! Next milestone: 28 days 🎯</div>
+          </div>
+
+          <!-- SKILL PROGRESS -->
+          <div class="wcard">
+            <div class="wcard-head"><h3>Skill Progress</h3><span class="txt-xs txt-muted">Based on submissions</span></div>
+            <div class="wcard-body">
+              <div class="prog-wrap"><div class="prog-top"><span class="prog-lbl">Machine Learning</span><span class="prog-val">78%</span></div><div class="prog-bar"><div class="prog-fill" style="width:78%"></div></div></div>
+              <div class="prog-wrap"><div class="prog-top"><span class="prog-lbl">Data Analysis</span><span class="prog-val">92%</span></div><div class="prog-bar"><div class="prog-fill" style="width:92%"></div></div></div>
+              <div class="prog-wrap"><div class="prog-top"><span class="prog-lbl">Backend Dev</span><span class="prog-val">65%</span></div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div></div>
+              <div class="prog-wrap"><div class="prog-top"><span class="prog-lbl">SQL / Data Ops</span><span class="prog-val">71%</span></div><div class="prog-bar"><div class="prog-fill" style="width:71%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECOMMENDED -->
+        <div class="flex-b mb-4">
+          <h2 style="font-size:18px;font-weight:700;color:var(--navy);">Recommended Challenges</h2>
+          <button class="btn btn-outline btn-sm" onclick="sp('sv-projects',document.querySelector('[onclick*=sv-projects]'))">See all →</button>
+        </div>
+        <div class="projects-grid">
+          <div class="proj-card" onclick="sp('sv-submit',document.querySelector('[onclick*=sv-submit]'))">
+            <div class="proj-top">
+              <div class="proj-meta"><span class="company-tag">Corp_**82</span><span class="proj-badge pb-hot">🔥 HOT</span></div>
+              <h3>Customer Churn Prediction</h3>
+              <p>Build a churn ML model. Achieve F1 > 0.82 on the holdout set.</p>
+              <div class="proj-skills">
+                <span class="skill-chip earn">ML Problem Solver 🤖</span>
+                <span class="skill-chip earn">Data Analyst 📊</span>
+              </div>
+            </div>
+            <div class="proj-footer"><div class="proj-pts">⭐ 850 pts</div><span class="proj-dl">8 days left</span></div>
+          </div>
+          <div class="proj-card">
+            <div class="proj-top">
+              <div class="proj-meta"><span class="company-tag">Retail_**44</span><span class="proj-badge pb-hot">🔥 HOT</span></div>
+              <h3>Dynamic Pricing Optimization</h3>
+              <p>Build a revenue-maximizing pricing model.</p>
+              <div class="proj-skills">
+                <span class="skill-chip earn">ML Problem Solver 🤖</span>
+                <span class="skill-chip earn">SQL Expert 🗄️</span>
+              </div>
+            </div>
+            <div class="proj-footer"><div class="proj-pts">⭐ 940 pts</div><span class="proj-dl">6 days left</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHALLENGES -->
+      <div id="sv-projects" class="dash-panel">
+        <div class="ph"><h1>All Challenges</h1><p>Browse and join active projects posted by anonymous companies.</p></div>
+        <div class="flex gap-2 mb-6" style="flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm">All</button>
+          <button class="btn btn-outline btn-sm">ML / AI</button>
+          <button class="btn btn-outline btn-sm">Data</button>
+          <button class="btn btn-outline btn-sm">Backend</button>
+          <button class="btn btn-outline btn-sm">Business</button>
+        </div>
+        <div class="projects-grid">
+          <div class="proj-card" onclick="sp('sv-submit',document.querySelector('[onclick*=sv-submit]'))">
+            <div class="proj-top"><div class="proj-meta"><span class="company-tag">Corp_**82</span><span class="proj-badge pb-hot">🔥</span></div><h3>Customer Churn Prediction</h3><p>Telco dataset. Optimize for F1 score.</p><div class="proj-skills"><span class="skill-chip earn">ML Solver 🤖</span><span class="skill-chip earn">Data Analyst 📊</span></div></div>
+            <div class="proj-footer"><div class="proj-pts">⭐ 850</div><span class="proj-dl">8d left · 62 subs</span></div>
+          </div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">Tech_**55</span><span class="proj-badge pb-active">Active</span></div><h3>Real-time API Backend</h3><p>Node.js + Redis. Handle 10k req/sec.</p><div class="proj-skills"><span class="skill-chip earn">Backend Dev 🖥️</span><span class="skill-chip earn">Sys Design ⚙️</span></div></div><div class="proj-footer"><div class="proj-pts">⭐ 720</div><span class="proj-dl">14d left</span></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">Fin_**31</span><span class="proj-badge pb-new">New</span></div><h3>MENA Market Entry Strategy</h3><p>TAM/SAM analysis + go-to-market plan.</p><div class="proj-skills"><span class="skill-chip earn">Strategist 💼</span><span class="skill-chip earn">Research 🔍</span></div></div><div class="proj-footer"><div class="proj-pts">⭐ 600</div><span class="proj-dl">21d left</span></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">Retail_**44</span><span class="proj-badge pb-hot">🔥</span></div><h3>Dynamic Pricing Engine</h3><p>Revenue optimization with historical data.</p><div class="proj-skills"><span class="skill-chip earn">ML Solver 🤖</span><span class="skill-chip earn">SQL Expert 🗄️</span></div></div><div class="proj-footer"><div class="proj-pts">⭐ 940</div><span class="proj-dl">6d left</span></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">SaaS_**77</span><span class="proj-badge pb-active">Active</span></div><h3>NLP Sentiment Pipeline</h3><p>DistilBERT-based classification system.</p><div class="proj-skills"><span class="skill-chip earn">NLP Specialist 🧠</span><span class="skill-chip earn">ML Solver 🤖</span></div></div><div class="proj-footer"><div class="proj-pts">⭐ 1,100</div><span class="proj-dl">11d left</span></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">Data_**09</span><span class="proj-badge pb-new">New</span></div><h3>Supply Chain Anomaly Detection</h3><p>2M-row dataset. Real-time monitoring design.</p><div class="proj-skills"><span class="skill-chip earn">Data Analyst 📊</span><span class="skill-chip earn">Dashboard 📈</span></div></div><div class="proj-footer"><div class="proj-pts">⭐ 780</div><span class="proj-dl">18d left</span></div></div>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div id="sv-submit" class="dash-panel">
+        <div class="ph"><h1>Submit Your Work</h1><p>Customer Churn Prediction · Corp_**82 · 850 pts · Skills: ML Solver + Data Analyst</p></div>
+        <div style="display:flex;gap:6px;margin-bottom:24px;">
+          <button class="btn btn-primary btn-sm" onclick="swTab('st-code',this)">💻 Code</button>
+          <button class="btn btn-outline btn-sm" onclick="swTab('st-analysis',this)">📊 Analysis</button>
+          <button class="btn btn-outline btn-sm" onclick="swTab('st-file',this)">📁 File Upload</button>
+        </div>
+
+        <!-- Skills you'll earn callout -->
+        <div style="background:rgba(30,111,255,.06);border:1px solid rgba(30,111,255,.2);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:22px;">🎯</span>
+          <div>
+            <div style="font-weight:700;font-size:13px;color:var(--blue);margin-bottom:4px;">Skills you'll earn by completing this project:</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="skill-chip earn">ML Problem Solver 🤖</span>
+              <span class="skill-chip earn">Data Analyst 📊</span>
+              <span class="skill-chip earn">Python Expert 🐍</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="st-code">
+          <div class="two-col mb-4">
+            <div class="fg"><label class="fl">Language</label><select class="fi fi-select"><option>Python</option><option>R</option><option>JavaScript</option><option>SQL</option></select></div>
+            <div class="fg"><label class="fl">Project</label><select class="fi fi-select"><option>Customer Churn Prediction</option><option>Real-time API Backend</option></select></div>
+          </div>
+          <div class="editor-wrap mb-4">
+            <div class="editor-bar">
+              <div class="editor-dots-row"><div class="edot edot-r"></div><div class="edot edot-y"></div><div class="edot edot-g"></div></div>
+              <div class="editor-fn">solution.py</div>
+              <button class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);">▶ Run</button>
+            </div>
+            <textarea class="editor-ta" spellcheck="false"># Customer Churn Prediction
+import pandas as pd
+import numpy as np
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.metrics import f1_score, classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+
+# Load dataset
+df = pd.read_csv('telco_churn.csv')
+
+# Feature engineering
+df['tenure_group'] = pd.cut(df['tenure'], bins=5, labels=False)
+df['charge_ratio'] = df['MonthlyCharges'] / (df['TotalCharges'] + 1)
+
+# Prepare target
+y = (df['Churn'] == 'Yes').astype(int)
+X = df.drop(['customerID', 'Churn'], axis=1)
+
+# Encode categoricals
+for col in X.select_dtypes(include='object').columns:
+    X[col] = LabelEncoder().fit_transform(X[col].astype(str))
+
+# Train/test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Model
+model = GradientBoostingClassifier(n_estimators=300, learning_rate=0.05, max_depth=5)
+model.fit(X_train, y_train)
+
+# Evaluate
+y_pred = model.predict(X_test)
+print(f"F1 Score: {f1_score(y_test, y_pred):.4f}")
+print(classification_report(y_test, y_pred))</textarea>
+          </div>
+          <div class="fg"><label class="fl">Notes & Approach</label><textarea class="fi fi-area" placeholder="Describe your methodology, key decisions, and results..."></textarea></div>
+          <button class="btn btn-primary" onclick="toast('Submission received! Scoring in progress... 🎯', 's')">Submit Solution ⭐</button>
+        </div>
+        <div id="st-analysis" style="display:none;">
+          <div class="fg"><label class="fl">Title</label><input class="fi" placeholder="e.g. Churn Drivers in Telco Data" /></div>
+          <div class="fg"><label class="fl">Executive Summary</label><textarea class="fi fi-area" placeholder="Key findings in 2–3 sentences..."></textarea></div>
+          <div class="fg"><label class="fl">Full Analysis</label><textarea class="fi fi-area" style="min-height:200px;" placeholder="Detailed methodology and recommendations..."></textarea></div>
+          <button class="btn btn-primary" onclick="toast('Analysis submitted!', 's')">Submit Analysis</button>
+        </div>
+        <div id="st-file" style="display:none;">
+          <div style="border:2px dashed var(--border2);border-radius:14px;padding:60px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:18px;" onmouseenter="this.style.borderColor='var(--blue)'" onmouseleave="this.style.borderColor='var(--border2)'">
+            <div style="font-size:44px;margin-bottom:14px;">📁</div>
+            <p style="font-weight:600;margin-bottom:6px;color:var(--navy);">Drop files here or click to upload</p>
+            <p class="txt-xs txt-muted">Jupyter notebooks, PDFs, CSVs, ZIP — max 50MB</p>
+          </div>
+          <button class="btn btn-primary" onclick="toast('File uploaded!', 's')">Upload & Submit</button>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div id="sv-leaderboard" class="dash-panel">
+        <div class="ph"><h1>Global Leaderboard</h1><p>You are currently ranked #4 out of 2,421 students.</p></div>
+        <div class="lb-wrap">
+          <div class="lb-head"><h3>🏆 Catch 22 Rankings</h3></div>
+          <div class="lb-cols"><div>Rank</div><div>Student</div><div>Points</div><div>Badges</div><div>Streak</div><div>Subs</div></div>
+          <div class="lb-row"><div><div class="rank-pill r1">1</div></div><div class="lb-user"><div class="uname">ML_9203</div><div class="usub">NLP & ML</div></div><div class="lb-pts-val">12,480</div><div class="lb-chips"><span class="badge-pill bp-gold">🏅 Elite</span></div><div class="lb-streak">🔥 28</div><div class="txt-sm">47</div></div>
+          <div class="lb-row"><div><div class="rank-pill r2">2</div></div><div class="lb-user"><div class="uname">Analyst_3892</div><div class="usub">Data & SQL</div></div><div class="lb-pts-val">10,220</div><div class="lb-chips"><span class="badge-pill bp-mint">📊 Data</span></div><div class="lb-streak">🔥 14</div><div class="txt-sm">39</div></div>
+          <div class="lb-row"><div><div class="rank-pill r3">3</div></div><div class="lb-user"><div class="uname">Strategist_0041</div><div class="usub">Business</div></div><div class="lb-pts-val">9,750</div><div class="lb-chips"><span class="badge-pill bp-coral">💼</span></div><div class="lb-streak">🔥 7</div><div class="txt-sm">28</div></div>
+          <div class="lb-row me"><div><div class="rank-pill rn">4</div></div><div class="lb-user"><div class="uname" style="color:var(--blue);">Dev_7241 (You)</div><div class="usub">Backend</div></div><div class="lb-pts-val">8,900</div><div class="lb-chips"><span class="badge-pill bp-blue">🖥️</span></div><div class="lb-streak">🔥 21</div><div class="txt-sm">31</div></div>
+          <div class="lb-row"><div><div class="rank-pill rn">5</div></div><div class="lb-user"><div class="uname">Code_5517</div><div class="usub">Full Stack</div></div><div class="lb-pts-val">7,600</div><div class="lb-chips"><span class="badge-pill bp-blue">⚡</span></div><div class="lb-streak">🔥 5</div><div class="txt-sm">25</div></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="sv-profile" class="dash-panel">
+        <div class="ph"><h1>My Profile</h1><p>Public anonymous profile — real name hidden until a company pays to unlock it.</p></div>
+        <div style="background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:18px;padding:32px;margin-bottom:20px;color:white;">
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px;">
+            <div class="av" style="width:64px;height:64px;font-size:22px;">AK</div>
+            <div>
+              <div style="font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;">Alex Kim <span style="font-size:14px;opacity:.4;font-family:'Bricolage Grotesque',sans-serif;">(hidden)</span></div>
+              <div style="font-family:'JetBrains Mono',monospace;color:var(--blue3);font-size:14px;">Dev_7241 · Rank #4</div>
+            </div>
+          </div>
+          <p style="color:rgba(255,255,255,.6);font-size:14px;margin-bottom:16px;">CS student with a passion for ML and backend systems. 3+ years of project experience. Available from June 2025.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="skill-chip">Python</span><span class="skill-chip">React</span><span class="skill-chip">SQL</span><span class="skill-chip">TensorFlow</span><span class="skill-chip">Node.js</span>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="wcard">
+            <div class="wcard-head"><h3>Edit Profile</h3></div>
+            <div class="wcard-body">
+              <div class="fg"><label class="fl">Bio</label><textarea class="fi fi-area" style="min-height:80px;">CS student with a passion for ML and backend systems.</textarea></div>
+              <div class="fg"><label class="fl">Skills</label><input class="fi" value="Python, React, SQL, TensorFlow, Node.js" /></div>
+              <div class="fg"><label class="fl">GitHub</label><input class="fi" placeholder="github.com/..." /></div>
+              <div class="fg"><label class="fl">LinkedIn</label><input class="fi" placeholder="linkedin.com/in/..." /></div>
+              <button class="btn btn-primary" onclick="toast('Profile saved!', 's')">Save Changes</button>
+            </div>
+          </div>
+          <div class="wcard">
+            <div class="wcard-head"><h3>Upload CV</h3></div>
+            <div class="wcard-body">
+              <div style="border:2px dashed var(--border2);border-radius:12px;padding:28px;text-align:center;margin-bottom:14px;cursor:pointer;" onmouseenter="this.style.borderColor='var(--blue)'" onmouseleave="this.style.borderColor='var(--border2)'">
+                <div style="font-size:32px;margin-bottom:8px;">📄</div>
+                <p style="font-size:13px;font-weight:600;margin-bottom:4px;">Drop CV here</p>
+                <p class="txt-xs txt-muted">PDF · max 5MB</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--offwhite);border-radius:10px;border:1px solid var(--border);">
+                <span>📄</span><span style="font-size:13px;font-weight:500;">Alex_Kim_CV.pdf</span>
+                <span class="badge-pill bp-mint" style="margin-left:auto;padding:4px 10px;">✓ Uploaded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div id="sv-portfolio" class="dash-panel">
+        <div class="ph"><h1>My Portfolio</h1><p>Verified work — companies can see this (anonymously).</p></div>
+        <div class="projects-grid">
+          <div class="proj-card">
+            <div class="proj-top">
+              <div class="proj-meta"><span class="company-tag">Corp_**82</span><span class="proj-badge pb-active">94/100</span></div>
+              <h3>Customer Churn Prediction</h3>
+              <p>GradientBoosting achieving F1=0.871. Full SHAP feature importance analysis included.</p>
+              <div class="proj-skills"><span class="badge-pill bp-blue" style="padding:4px 10px;">🤖 ML Solver</span><span class="badge-pill bp-mint" style="padding:4px 10px;">📊 Data Analyst</span></div>
+            </div>
+            <div class="proj-footer"><div class="proj-pts">⭐ 808 pts earned</div><span class="proj-dl">Mar 10, 2025</span></div>
+          </div>
+          <div class="proj-card">
+            <div class="proj-top">
+              <div class="proj-meta"><span class="company-tag">Tech_**55</span><span class="proj-badge pb-active">88/100</span></div>
+              <h3>Scalable REST API</h3>
+              <p>Node.js API achieving 15k req/sec with Redis caching and PostgreSQL optimization.</p>
+              <div class="proj-skills"><span class="badge-pill bp-blue" style="padding:4px 10px;">🖥️ Backend Dev</span><span class="badge-pill bp-blue" style="padding:4px 10px;">⚙️ Sys Design</span></div>
+            </div>
+            <div class="proj-footer"><div class="proj-pts">⭐ 634 pts earned</div><span class="proj-dl">Mar 5, 2025</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BADGES -->
+      <div id="sv-badges" class="dash-panel">
+        <div class="ph"><h1>Skill Badges</h1><p>Earned through verified project performance.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;">
+          <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:44px;margin-bottom:12px;">🤖</div>
+            <div class="badge-pill bp-blue" style="padding:6px 14px;font-size:12px;margin-bottom:10px;display:inline-block;">ML Problem Solver</div>
+            <p class="txt-xs txt-muted">Top 10% in 3+ ML challenges</p>
+            <div style="font-size:11px;color:var(--blue);margin-top:8px;font-weight:700;">EARNED ✓</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:44px;margin-bottom:12px;">📊</div>
+            <div class="badge-pill bp-mint" style="padding:6px 14px;font-size:12px;margin-bottom:10px;display:inline-block;">Data Analyst</div>
+            <p class="txt-xs txt-muted">90%+ score in data challenges</p>
+            <div style="font-size:11px;color:var(--blue);margin-top:8px;font-weight:700;">EARNED ✓</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:44px;margin-bottom:12px;">🖥️</div>
+            <div class="badge-pill bp-blue" style="padding:6px 14px;font-size:12px;margin-bottom:10px;display:inline-block;">Backend Developer</div>
+            <p class="txt-xs txt-muted">Completed 5 backend projects</p>
+            <div style="font-size:11px;color:var(--blue);margin-top:8px;font-weight:700;">EARNED ✓</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;opacity:.45;">
+            <div style="font-size:44px;margin-bottom:12px;">🔒</div>
+            <div class="badge-pill" style="background:var(--sky);color:var(--slate);padding:6px 14px;font-size:12px;margin-bottom:10px;display:inline-block;">Business Strategist</div>
+            <p class="txt-xs txt-muted">Complete 2 more business challenges</p>
+            <div style="font-size:11px;color:var(--slate2);margin-top:8px;">LOCKED</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;opacity:.45;">
+            <div style="font-size:44px;margin-bottom:12px;">🔒</div>
+            <div class="badge-pill" style="background:rgba(245,158,11,.1);color:#b07a00;padding:6px 14px;font-size:12px;margin-bottom:10px;display:inline-block;">🏅 Elite Performer</div>
+            <p class="txt-xs txt-muted">Reach top 3 globally</p>
+            <div style="font-size:11px;color:var(--slate2);margin-top:8px;">LOCKED</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STREAK -->
+      <div id="sv-streak" class="dash-panel">
+        <div class="ph"><h1>Daily Streak</h1><p>Submit something every day to keep your streak — and earn bonus points.</p></div>
+        <div class="two-col">
+          <div style="background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:18px;padding:32px;color:white;">
+            <div style="font-family:'Clash Display',sans-serif;font-size:80px;font-weight:700;color:var(--amber);line-height:1;margin-bottom:8px;">21</div>
+            <div style="font-size:18px;font-weight:600;margin-bottom:4px;">Day Streak 🔥</div>
+            <div style="color:rgba(255,255,255,.5);font-size:14px;margin-bottom:24px;">Personal best: 28 days</div>
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:16px;">
+              <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">This week</div>
+              <div class="streak-days-grid">
+                <div class="sday sd-done">M</div><div class="sday sd-done">T</div><div class="sday sd-done">W</div>
+                <div class="sday sd-done">T</div><div class="sday sd-done">F</div><div class="sday sd-done">S</div>
+                <div class="sday sd-today">S</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding:12px;background:rgba(245,158,11,.15);border-radius:10px;text-align:center;">
+              <div style="font-size:13px;color:var(--amber);font-weight:600;">🎯 Submit today to reach 22 days!</div>
+            </div>
+          </div>
+          <div class="wcard">
+            <div class="wcard-head"><h3>Streak Milestones</h3></div>
+            <div class="wcard-body">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--sky);border-radius:12px;">
+                  <div style="font-size:28px;">✅</div>
+                  <div><div style="font-weight:700;font-size:14px;">7-Day Streak</div><div class="txt-xs txt-muted">+100 bonus points earned</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--sky);border-radius:12px;">
+                  <div style="font-size:28px;">✅</div>
+                  <div><div style="font-weight:700;font-size:14px;">14-Day Streak</div><div class="txt-xs txt-muted">+250 bonus points earned</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:12px;background:rgba(245,158,11,.1);border-radius:12px;border:1px solid rgba(245,158,11,.3);">
+                  <div style="font-size:28px;">⏳</div>
+                  <div><div style="font-weight:700;font-size:14px;color:var(--amber);">21-Day Streak</div><div class="txt-xs txt-muted">Current! Keep going for +500 pts</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--offwhite);border-radius:12px;opacity:.5;">
+                  <div style="font-size:28px;">🔒</div>
+                  <div><div style="font-weight:700;font-size:14px;">28-Day Streak</div><div class="txt-xs txt-muted">+1,000 pts + Elite streak badge</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--offwhite);border-radius:12px;opacity:.5;">
+                  <div style="font-size:28px;">🔒</div>
+                  <div><div style="font-weight:700;font-size:14px;">60-Day Streak</div><div class="txt-xs txt-muted">+3,000 pts + Profile highlight badge</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============================== COMPANY DASHBOARD ============================== -->
+<div id="page-company" class="page">
+  <div class="dash">
+    <aside class="sidebar">
+      <div class="sb-section">
+        <button class="sb-item active" onclick="cp('cv-home',this)"><span class="ico">📊</span> Overview</button>
+        <button class="sb-item" onclick="cp('cv-post',this)"><span class="ico">➕</span> Post Challenge</button>
+        <button class="sb-item" onclick="cp('cv-projects',this)"><span class="ico">📁</span> My Projects</button>
+        <button class="sb-item" onclick="cp('cv-submissions',this)"><span class="ico">📥</span> Submissions<span class="sb-badge">24</span></button>
+        <button class="sb-item" onclick="cp('cv-leaderboard',this)"><span class="ico">🏆</span> Leaderboard</button>
+        <button class="sb-item" onclick="cp('cv-unlocked',this)"><span class="ico">🔓</span> Unlocked</button>
+        <div class="sb-label">Account</div>
+        <button class="sb-item" onclick="cp('cv-billing',this)"><span class="ico">💳</span> Billing</button>
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-profile">
+          <div class="av company">TC</div>
+          <div>
+            <div class="pname">Corp_**82</div>
+            <div class="prole">Pro Plan · 3 projects</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- OVERVIEW -->
+      <div id="cv-home" class="dash-panel active">
+        <div class="ph"><h1>Company Overview</h1><p>Your identity is fully anonymous. Students cannot identify you.</p></div>
+        <div class="stats-g">
+          <div class="stat-c"><div class="stat-ico">📁</div><div class="stat-lbl">Active Projects</div><div class="stat-val">3</div><div class="stat-chg">2 closing soon</div></div>
+          <div class="stat-c"><div class="stat-ico">📥</div><div class="stat-lbl">Submissions</div><div class="stat-val blue">147</div><div class="stat-chg">24 new this week</div></div>
+          <div class="stat-c"><div class="stat-ico">⭐</div><div class="stat-lbl">Avg Top Score</div><div class="stat-val">91</div><div class="stat-chg">Out of 100</div></div>
+          <div class="stat-c"><div class="stat-ico">🔓</div><div class="stat-lbl">Unlocked</div><div class="stat-val amber">4</div><div class="stat-chg">250DT
+            spent</div></div>
+        </div>
+
+        <div class="two-col">
+          <div class="wcard">
+            <div class="wcard-head"><h3>Top Submissions</h3><button class="btn btn-outline btn-sm" onclick="cp('cv-submissions',document.querySelector('[onclick*=cv-submissions]'))">View all →</button></div>
+            <table class="dt">
+              <thead><tr><th>Student</th><th>Project</th><th>Score</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);">Dev_7241</span></td><td class="txt-sm">Churn ML</td><td><span class="badge-pill bp-mint" style="padding:4px 10px;">94/100</span></td><td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td></tr>
+                <tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);">ML_9203</span></td><td class="txt-sm">Churn ML</td><td><span class="badge-pill bp-mint" style="padding:4px 10px;">91/100</span></td><td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td></tr>
+                <tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">Code_5517</span></td><td class="txt-sm">API Backend</td><td><span class="badge-pill bp-blue" style="padding:4px 10px;">88/100</span></td><td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="wcard">
+            <div class="wcard-head"><h3>Submissions per Project</h3></div>
+            <div class="wcard-body">
+              <div class="bar-chart-wrap">
+                <div class="bar-c" style="height:75%" data-v="62"></div>
+                <div class="bar-c" style="height:52%" data-v="48"></div>
+                <div class="bar-c" style="height:41%" data-v="37"></div>
+              </div>
+              <div class="bar-lbls">
+                <div class="bar-lbl">Churn ML</div>
+                <div class="bar-lbl">API Backend</div>
+                <div class="bar-lbl">Strategy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST PROJECT -->
+      <div id="cv-post" class="dash-panel">
+        <div class="ph"><h1>Post a Challenge</h1><p>Your company identity stays 100% anonymous throughout.</p></div>
+        <div class="wcard">
+          <div class="wcard-body">
+            <div class="two-col">
+              <div class="fg"><label class="fl">Challenge Title</label><input class="fi" placeholder="e.g. Customer Churn Prediction" /></div>
+              <div class="fg"><label class="fl">Category</label><select class="fi fi-select"><option>Machine Learning</option><option>Data Analysis</option><option>Backend Dev</option><option>Frontend Dev</option><option>Business Strategy</option></select></div>
+            </div>
+            <div class="fg"><label class="fl">Description</label><textarea class="fi fi-area" style="min-height:120px;" placeholder="Describe the problem, context, what you're looking for..."></textarea></div>
+            <div class="fg"><label class="fl">Skills Students Will Earn (comma separated)</label><input class="fi" placeholder="e.g. ML Problem Solver, Data Analyst, Python Expert" /></div>
+            <div class="fg"><label class="fl">Required Skills</label><input class="fi" placeholder="e.g. Python, scikit-learn, pandas, SQL" /></div>
+            <div class="two-col">
+              <div class="fg"><label class="fl">Reward Points</label><input class="fi" type="number" value="500" /></div>
+              <div class="fg"><label class="fl">Deadline</label><input class="fi" type="date" /></div>
+            </div>
+            <div class="fg"><label class="fl">Dataset / Files</label>
+              <div style="border:2px dashed var(--border2);border-radius:12px;padding:24px;text-align:center;cursor:pointer;" onmouseenter="this.style.borderColor='var(--blue)'" onmouseleave="this.style.borderColor='var(--border2)'">
+                <span style="font-size:28px;">📁</span><p style="font-size:14px;font-weight:600;margin-top:8px;">Upload dataset or brief</p><p class="txt-xs txt-muted">CSV, XLSX, PDF, ZIP — max 100MB</p>
+              </div>
+            </div>
+            <div class="fg"><label class="fl">Evaluation Criteria</label><textarea class="fi fi-area" placeholder="How will submissions be scored? e.g. F1 Score (50%), Code quality (30%), Documentation (20%)"></textarea></div>
+            <button class="btn btn-navy" onclick="toast('Challenge posted! Students will see it shortly. 🚀', 's')">🚀 Publish Challenge</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY PROJECTS -->
+      <div id="cv-projects" class="dash-panel">
+        <div class="ph"><h1>My Challenges</h1><button class="btn btn-navy btn-sm" onclick="cp('cv-post',document.querySelector('[onclick*=cv-post]'))">+ New Challenge</button></div>
+        <div class="projects-grid">
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">You</span><span class="proj-badge pb-hot">🔥 Active</span></div><h3>Customer Churn Prediction</h3><p>62 submissions · Top score: 94/100 · Deadline in 8 days</p></div><div class="proj-footer"><div class="proj-pts">⭐ 850 pts</div><button class="btn btn-outline btn-sm" onclick="cp('cv-submissions',document.querySelector('[onclick*=cv-submissions]'))">View Submissions →</button></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">You</span><span class="proj-badge pb-active">Active</span></div><h3>Real-time API Backend</h3><p>48 submissions · Top score: 88/100 · Deadline in 14 days</p></div><div class="proj-footer"><div class="proj-pts">⭐ 720 pts</div><button class="btn btn-outline btn-sm" onclick="cp('cv-submissions',document.querySelector('[onclick*=cv-submissions]'))">View Submissions →</button></div></div>
+          <div class="proj-card"><div class="proj-top"><div class="proj-meta"><span class="company-tag">You</span><span class="proj-badge pb-new">New</span></div><h3>Market Entry Strategy</h3><p>19 submissions · Deadline in 21 days</p></div><div class="proj-footer"><div class="proj-pts">⭐ 600 pts</div><button class="btn btn-outline btn-sm">View Submissions →</button></div></div>
+        </div>
+      </div>
+
+      <!-- SUBMISSIONS -->
+      <div id="cv-submissions" class="dash-panel">
+        <div class="ph"><h1>Submissions</h1><p>All students are anonymized. Pay 150 DT to unlock real identity.</p></div>
+        <div class="wcard">
+          <table class="dt">
+            <thead><tr><th>Student</th><th>Project</th><th>Score</th><th>Skills Earned</th><th>Streak</th><th>Submitted</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);">Dev_7241</div><div class="txt-xs txt-muted">Rank #4 · Top 5%</div></td>
+                <td class="txt-sm">Churn Prediction</td>
+                <td><span class="badge-pill bp-mint" style="padding:4px 10px;">94/100</span></td>
+                <td><span class="badge-pill bp-blue" style="padding:3px 8px;">🤖 ML</span> <span class="badge-pill bp-mint" style="padding:3px 8px;">📊 Data</span></td>
+                <td class="lb-streak" style="font-size:12px;">🔥 21</td>
+                <td class="txt-xs txt-muted">Mar 10</td>
+                <td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);">ML_9203</div><div class="txt-xs txt-muted">Rank #1 · Elite</div></td>
+                <td class="txt-sm">Churn Prediction</td>
+                <td><span class="badge-pill bp-mint" style="padding:4px 10px;">91/100</span></td>
+                <td><span class="badge-pill bp-blue" style="padding:3px 8px;">🤖 ML</span></td>
+                <td class="lb-streak" style="font-size:12px;">🔥 28</td>
+                <td class="txt-xs txt-muted">Mar 11</td>
+                <td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-family:'JetBrains Mono',monospace;font-size:12px;">Code_5517</div></td>
+                <td class="txt-sm">API Backend</td>
+                <td><span class="badge-pill bp-blue" style="padding:4px 10px;">88/100</span></td>
+                <td><span class="badge-pill bp-blue" style="padding:3px 8px;">🖥️ Backend</span></td>
+                <td class="lb-streak" style="font-size:12px;">🔥 5</td>
+                <td class="txt-xs txt-muted">Mar 12</td>
+                <td><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-family:'JetBrains Mono',monospace;font-size:12px;">Analyst_3892</div><div class="txt-xs" style="color:var(--mint);">✓ Unlocked</div></td>
+                <td class="txt-sm">Strategy MENA</td>
+                <td><span class="badge-pill bp-mint" style="padding:4px 10px;">86/100</span></td>
+                <td><span class="badge-pill bp-coral" style="padding:3px 8px;">💼 Strategy</span></td>
+                <td class="lb-streak" style="font-size:12px;">🔥 14</td>
+                <td class="txt-xs txt-muted">Mar 9</td>
+                <td><span style="font-size:12px;color:var(--mint);font-weight:700;">Identity revealed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD (COMPANY) -->
+      <div id="cv-leaderboard" class="dash-panel">
+        <div class="ph"><h1>Talent Leaderboard</h1><p>Browse top performers. All anonymous until unlocked.</p></div>
+        <div class="flex gap-2 mb-4" style="flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm">All Skills</button>
+          <button class="btn btn-outline btn-sm">ML / AI</button>
+          <button class="btn btn-outline btn-sm">Data</button>
+          <button class="btn btn-outline btn-sm">Backend</button>
+          <button class="btn btn-outline btn-sm">Business</button>
+        </div>
+        <div class="lb-wrap">
+          <div class="lb-head"><h3>🏆 Catch 22 Rankings</h3></div>
+          <div class="lb-cols"><div>Rank</div><div>Profile</div><div>Points</div><div>Badges</div><div>Streak</div><div>Action</div></div>
+          <div class="lb-row"><div><div class="rank-pill r1">1</div></div><div class="lb-user"><div class="uname">ML_9203</div><div class="usub">NLP · ML · 47 projects</div></div><div class="lb-pts-val">12,480</div><div class="lb-chips"><span class="badge-pill bp-gold">🏅 Elite</span><span class="badge-pill bp-blue">🤖 ML</span></div><div class="lb-streak">🔥 28</div><div><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></div></div>
+          <div class="lb-row"><div><div class="rank-pill r2">2</div></div><div class="lb-user"><div class="uname">Analyst_3892</div><div class="usub">Data · SQL · 39 projects</div></div><div class="lb-pts-val">10,220</div><div class="lb-chips"><span class="badge-pill bp-mint">📊 Data</span></div><div class="lb-streak">🔥 14</div><div><span style="font-size:12px;color:var(--mint);font-weight:700;">✓ Unlocked</span></div></div>
+          <div class="lb-row"><div><div class="rank-pill r3">3</div></div><div class="lb-user"><div class="uname">Strategist_0041</div><div class="usub">Business · 28 projects</div></div><div class="lb-pts-val">9,750</div><div class="lb-chips"><span class="badge-pill bp-coral">💼 Strategy</span></div><div class="lb-streak">🔥 7</div><div><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></div></div>
+          <div class="lb-row"><div><div class="rank-pill rn">4</div></div><div class="lb-user"><div class="uname">Dev_7241</div><div class="usub">Backend · 31 projects</div></div><div class="lb-pts-val">8,900</div><div class="lb-chips"><span class="badge-pill bp-blue">🖥️ Backend</span></div><div class="lb-streak">🔥 21</div><div><button class="unlock-btn-big" onclick="openM('unlock')">🔓 150 DT</button></div></div>
+        </div>
+      </div>
+
+      <!-- UNLOCKED -->
+      <div id="cv-unlocked" class="dash-panel">
+        <div class="ph"><h1>Unlocked Profiles</h1><p>Students whose identities you've revealed.</p></div>
+        <div class="projects-grid">
+          <div class="proj-card" style="cursor:default;">
+            <div class="proj-top">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                <div class="av" style="width:52px;height:52px;font-size:20px;">SM</div>
+                <div>
+                  <div style="font-weight:700;font-size:16px;color:var(--navy);">Sara Martinez</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);">Analyst_3892 · Rank #2</div>
+                </div>
+              </div>
+              <div class="txt-sm txt-muted mb-3">
+                📧 sara.martinez@esprit.tn<br>
+                🔗 github.com/saramartinez<br>
+                💼 linkedin.com/in/saramartinez<br>
+                📍 Tunis, Tunisia · Available June 2025
+              </div>
+            </div>
+            <div class="proj-footer">
+              <div class="lb-chips gap-2"><span class="badge-pill bp-mint">📊 Data Analyst</span><span class="badge-pill bp-blue">🗄️ SQL Expert</span></div>
+              <span class="lb-streak">🔥 14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div id="cv-billing" class="dash-panel">
+        <div class="ph"><h1>Billing</h1><p>Manage your plan.</p></div>
+        <div class="two-col">
+          <div style="background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:18px;padding:32px;color:white;">
+            <div class="txt-xs" style="color:var(--blue3);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Current Plan</div>
+            <div style="font-family:'Clash Display',sans-serif;font-size:48px;font-weight:700;color:var(--amber);line-height:1;">150 DT</div>
+            <div style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px;">per month · Pro Subscription</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+              <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><span style="color:var(--mint);">✓</span> 20 identity unlocks / month</li>
+              <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><span style="color:var(--mint);">✓</span> Unlimited project posting</li>
+              <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><span style="color:var(--mint);">✓</span> Full profile + CV downloads</li>
+            </ul>
+            <button class="btn btn-amber w100 mt-6">Manage Plan</button>
+          </div>
+          <div class="wcard">
+            <div class="wcard-head"><h3>Unlock History</h3></div>
+            <table class="dt">
+              <thead><tr><th>Student</th><th>Date</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="mono txt-sm">Analyst_3892</td><td class="txt-xs txt-muted">Mar 10</td><td style="color:var(--mint);font-weight:700;">$29</td></tr>
+                <tr><td class="mono txt-sm">Dev_1022</td><td class="txt-xs txt-muted">Feb 28</td><td style="color:var(--mint);font-weight:700;">$29</td></tr>
+                <tr><td class="mono txt-sm">ML_4499</td><td class="txt-xs txt-muted">Feb 15</td><td style="color:var(--mint);font-weight:700;">$29</td></tr>
+              </tbody>
+            </table>
+            <div style="padding:0 22px 18px;" class="flex-b mt-4">
+              <span style="font-weight:700;color:var(--navy);">Total spent</span>
+              <span style="color:var(--blue);font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;">$87</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============================== MODALS ============================== -->
+
+<!-- LOGIN -->
+<div id="m-login" class="overlay">
+  <div class="modal">
+    <div class="modal-x" onclick="closeM('login')">×</div>
+    <div class="modal-logo"><div class="logo-mark"></div><span class="logo-name">Catch <span>22</span></span></div>
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to your account</p>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="you@example.com" /></div>
+    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••" /></div>
+    <button class="btn btn-navy w100 btn-lg" style="margin-top:4px;" onclick="demoLogin('student')">Sign in</button>
+    <div class="form-divider">or try a demo</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="btn btn-primary" onclick="demoLogin('student')">🎓 Student Demo</button>
+      <button class="btn btn-amber" onclick="demoLogin('company')">🏢 Company Demo</button>
+    </div>
+    <div class="form-foot">No account? <span onclick="swM('login','signup')">Create one free</span></div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="m-signup" class="overlay">
+  <div class="modal">
+    <div class="modal-x" onclick="closeM('signup')">×</div>
+    <div class="modal-logo"><div class="logo-mark"></div><span class="logo-name">Catch <span>22</span></span></div>
+    <h2>Create your account</h2>
+    <p class="sub">Break the experience paradox today.</p>
+    <div class="role-grid">
+      <div class="role-btn sel" onclick="selRole(this)"><div class="ri">🎓</div><div class="rn">Student</div><div class="rd">100% free</div></div>
+      <div class="role-btn" onclick="selRole(this)"><div class="ri">🏢</div><div class="rn">Company</div><div class="rd">Post & discover</div></div>
+    </div>
+    <div class="fg"><label class="fl">Full Name</label><input class="fi" placeholder="Kept private from students" /></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="you@example.com" /></div>
+    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="Min 8 characters" /></div>
+    <button class="btn btn-navy w100 btn-lg" onclick="closeM('signup');showPage('student');toast('Welcome to Catch 22! 🚀','s')">Create Account</button>
+    <div class="form-divider">or try a demo first</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="btn btn-primary" onclick="demoLogin('student')">🎓 Student Demo</button>
+      <button class="btn btn-amber" onclick="demoLogin('company')">🏢 Company Demo</button>
+    </div>
+    <div class="form-foot">Have an account? <span onclick="swM('signup','login')">Log in</span></div>
+  </div>
+</div>
+
+<!-- PROJECT DETAIL MODALS -->
+<div id="m-proj1" class="overlay">
+  <div class="modal proj-detail-modal">
+    <div class="modal-x" onclick="closeM('proj1')">×</div>
+    <div class="proj-badge pb-hot mb-3" style="display:inline-block;">🔥 HOT · 62 submissions</div>
+    <h2 style="font-size:22px;margin-bottom:8px;">Customer Churn Prediction with ML</h2>
+    <div class="txt-sm txt-muted mb-4">Posted by Corp_**82 · Deadline: March 20, 2025 · ⭐ 850 points</div>
+    <p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Build a machine learning model to predict customer churn on a provided telco dataset. Your model must achieve F1 > 0.82 on the holdout test set. Submit a Jupyter notebook with SHAP feature importance analysis and a short write-up of your findings.</p>
+    <div class="skills-earn-wrap">
+      <div class="skills-earn-title">🎯 Skills you'll earn by completing this:</div>
+      <div class="skills-earn-grid">
+        <div class="skill-earn-chip"><span class="sei">🤖</span> ML Problem Solver</div>
+        <div class="skill-earn-chip"><span class="sei">📊</span> Data Analyst</div>
+        <div class="skill-earn-chip"><span class="sei">🐍</span> Python Expert</div>
+        <div class="skill-earn-chip"><span class="sei">📈</span> Model Evaluation</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      <span class="skill-chip">Python</span><span class="skill-chip">scikit-learn</span><span class="skill-chip">pandas</span><span class="skill-chip">SHAP</span>
+    </div>
+    <button class="btn btn-navy w100" onclick="closeM('proj1');openM('signup')">Apply for this Challenge →</button>
+  </div>
+</div>
+
+<div id="m-proj2" class="overlay">
+  <div class="modal proj-detail-modal">
+    <div class="modal-x" onclick="closeM('proj2')">×</div>
+    <div class="proj-badge pb-active mb-3" style="display:inline-block;">Active · 48 submissions</div>
+    <h2 style="font-size:22px;margin-bottom:8px;">Real-time API Backend at Scale</h2>
+    <div class="txt-sm txt-muted mb-4">Posted by Tech_**55 · Deadline: March 25, 2025 · ⭐ 720 points</div>
+    <p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Design and implement a Node.js API serving 10,000 concurrent WebSocket connections. Use Redis for caching and PostgreSQL for persistence. Profile and document the performance bottlenecks you found and resolved.</p>
+    <div class="skills-earn-wrap">
+      <div class="skills-earn-title">🎯 Skills you'll earn:</div>
+      <div class="skills-earn-grid">
+        <div class="skill-earn-chip"><span class="sei">🖥️</span> Backend Developer</div>
+        <div class="skill-earn-chip"><span class="sei">⚙️</span> System Design</div>
+        <div class="skill-earn-chip"><span class="sei">🗄️</span> Database Optimization</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      <span class="skill-chip">Node.js</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">Redis</span><span class="skill-chip">WebSocket</span>
+    </div>
+    <button class="btn btn-navy w100" onclick="closeM('proj2');openM('signup')">Apply for this Challenge →</button>
+  </div>
+</div>
+
+<!-- Generic modals for proj3-6 -->
+<div id="m-proj3" class="overlay"><div class="modal proj-detail-modal"><div class="modal-x" onclick="closeM('proj3')">×</div><h2 style="font-size:22px;margin-bottom:8px;">MENA Fintech Market Entry Strategy</h2><div class="txt-sm txt-muted mb-4">Fin_**31 · 21 days · ⭐ 600 pts</div><p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Analyze the MENA fintech landscape. Produce a 10-page strategy document including TAM/SAM/SOM analysis, competitive landscape, regulatory environment, and a go-to-market recommendation.</p><div class="skills-earn-wrap"><div class="skills-earn-title">🎯 Skills you'll earn:</div><div class="skills-earn-grid"><div class="skill-earn-chip"><span class="sei">💼</span> Business Strategist</div><div class="skill-earn-chip"><span class="sei">🔍</span> Market Research</div></div></div><div class="divider"></div><button class="btn btn-navy w100" onclick="closeM('proj3');openM('signup')">Apply →</button></div></div>
+<div id="m-proj4" class="overlay"><div class="modal proj-detail-modal"><div class="modal-x" onclick="closeM('proj4')">×</div><h2 style="font-size:22px;margin-bottom:8px;">Dynamic Pricing Optimization Engine</h2><div class="txt-sm txt-muted mb-4">Retail_**44 · 6 days · ⭐ 940 pts</div><p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Build a pricing model that maximizes revenue using 3 years of transaction data. Compare rule-based vs ML approaches and document results.</p><div class="skills-earn-wrap"><div class="skills-earn-title">🎯 Skills you'll earn:</div><div class="skills-earn-grid"><div class="skill-earn-chip"><span class="sei">🤖</span> ML Solver</div><div class="skill-earn-chip"><span class="sei">🗄️</span> SQL Expert</div></div></div><div class="divider"></div><button class="btn btn-navy w100" onclick="closeM('proj4');openM('signup')">Apply →</button></div></div>
+<div id="m-proj5" class="overlay"><div class="modal proj-detail-modal"><div class="modal-x" onclick="closeM('proj5')">×</div><h2 style="font-size:22px;margin-bottom:8px;">NLP Sentiment Analysis Pipeline</h2><div class="txt-sm txt-muted mb-4">SaaS_**77 · 11 days · ⭐ 1,100 pts</div><p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Build an end-to-end sentiment classifier for product reviews using DistilBERT or a comparable model. Include a REST API wrapper for inference.</p><div class="skills-earn-wrap"><div class="skills-earn-title">🎯 Skills you'll earn:</div><div class="skills-earn-grid"><div class="skill-earn-chip"><span class="sei">🧠</span> NLP Specialist</div><div class="skill-earn-chip"><span class="sei">🤖</span> ML Solver</div></div></div><div class="divider"></div><button class="btn btn-navy w100" onclick="closeM('proj5');openM('signup')">Apply →</button></div></div>
+<div id="m-proj6" class="overlay"><div class="modal proj-detail-modal"><div class="modal-x" onclick="closeM('proj6')">×</div><h2 style="font-size:22px;margin-bottom:8px;">Supply Chain Anomaly Detection</h2><div class="txt-sm txt-muted mb-4">Data_**09 · 18 days · ⭐ 780 pts</div><p class="txt-sm" style="color:var(--slate);line-height:1.7;margin-bottom:16px;">Identify anomalies in a 2M-row logistics dataset and propose a real-time monitoring dashboard architecture using Plotly or similar.</p><div class="skills-earn-wrap"><div class="skills-earn-title">🎯 Skills you'll earn:</div><div class="skills-earn-grid"><div class="skill-earn-chip"><span class="sei">📊</span> Data Analyst</div><div class="skill-earn-chip"><span class="sei">📈</span> Dashboard Design</div></div></div><div class="divider"></div><button class="btn btn-navy w100" onclick="closeM('proj6');openM('signup')">Apply →</button></div></div>
+
+<!-- UNLOCK MODAL -->
+<div id="m-unlock" class="overlay">
+  <div class="modal">
+    <div class="modal-x" onclick="closeM('unlock')">×</div>
+    <h2 style="margin-bottom:6px;">🔓 Unlock Identity</h2>
+    <p class="sub">Reveal the real name, contact info, and full profile of this student.</p>
+    <div style="background:linear-gradient(135deg,var(--sky),var(--sky2));border:1px solid var(--border2);border-radius:14px;padding:20px;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+        <div class="av" style="width:52px;height:52px;font-size:18px;filter:blur(4px);">??</div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--blue);">Dev_7241</div>
+          <div class="txt-xs txt-muted">Rank #4 · 8,900 pts · 🔥 21-day streak</div>
+        </div>
+      </div>
+      <div class="txt-xs txt-muted" style="filter:blur(4px);user-select:none;">John D. · john@student.com · github.com/jdoe</div>
+    </div>
+    <ul style="list-style:none;margin-bottom:20px;">
+      <li style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border);"><span style="color:var(--blue);">✓</span> Real name and contact email</li>
+      <li style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border);"><span style="color:var(--blue);">✓</span> LinkedIn + GitHub profiles</li>
+      <li style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border);"><span style="color:var(--blue);">✓</span> Full CV download</li>
+      <li style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;"><span style="color:var(--blue);">✓</span> Location and availability</li>
+    </ul>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-family:'Clash Display',sans-serif;font-size:44px;font-weight:700;color:var(--amber);">$29</div>
+      <div class="txt-xs txt-muted">one-time · Stripe-powered · Instant access</div>
+    </div>
+    <button class="btn btn-amber w100 btn-lg" onclick="closeM('unlock');toast('Identity unlocked! Check Unlocked Profiles. 🎉','s')">
+      💳 Pay $29 — Unlock Now
+    </button>
+    <p style="text-align:center;font-size:11px;color:var(--slate2);margin-top:10px;">Secure checkout · SSL encrypted · Powered by Stripe</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+// ============ STATE ============
+let cur = 'landing';
+
+// ============ PAGE NAV ============
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  cur = p;
+  window.scrollTo(0,0);
+}
+function scrollTo(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 100);
+}
+
+// ============ MODALS ============
+function openM(n) {
+  const el = document.getElementById('m-'+n);
+  if (el) { el.classList.add('open'); document.body.style.overflow='hidden'; }
+}
+function closeM(n) {
+  const el = document.getElementById('m-'+n);
+  if (el) { el.classList.remove('open'); document.body.style.overflow=''; }
+}
+function swM(a,b) { closeM(a); setTimeout(()=>openM(b),200); }
+
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => {
+    if (e.target === o) { o.classList.remove('open'); document.body.style.overflow=''; }
+  });
+});
+
+// ============ DEMO LOGINS ============
+function demoLogin(role) {
+  closeM('login'); closeM('signup');
+  if (role === 'student') { showPage('student'); toast('Logged in as Student · Dev_7241 🎓','s'); }
+  else if (role === 'company') { showPage('company'); toast('Logged in as Corp_**82 (anonymous) 🏢','i'); }
+}
+
+// ============ DASHBOARD PANEL SWITCH ============
+function sp(panelId, btn) {
+  const page = document.getElementById('page-student');
+  page.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById(panelId);
+  if (t) t.classList.add('active');
+  if (btn) {
+    page.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+function cp(panelId, btn) {
+  const page = document.getElementById('page-company');
+  page.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById(panelId);
+  if (t) t.classList.add('active');
+  if (btn) {
+    page.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// ============ SUBMIT TABS ============
+function swTab(tab, btn) {
+  document.querySelectorAll('#sv-submit [id^="st-"]').forEach(t => t.style.display='none');
+  document.getElementById(tab).style.display='block';
+  document.querySelectorAll('#sv-submit .btn').forEach(b => { b.className = b.className.replace('btn-primary','btn-outline'); });
+  btn.className = btn.className.replace('btn-outline','btn-primary');
+}
+
+// ============ ROLE SELECT ============
+function selRole(el) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ============ TOAST ============
+function toast(msg, type='i') {
+  const c = document.getElementById('toasts');
+  const t = document.createElement('div');
+  const ic = {s:'✅',e:'❌',i:'💡'};
+  t.className = `toast toast-${type==='s'?'s':type==='e'?'e':'i'}`;
+  t.innerHTML = `<span>${ic[type]||'💡'}</span> ${msg}`;
+  t.onclick = () => t.remove();
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+// ============ SCROLL REVEAL ============
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ============ ESCAPE KEY ============
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') {
+    document.querySelectorAll('.overlay.open').forEach(o => { o.classList.remove('open'); document.body.style.overflow=''; });
+  }
+});
+</script>
+</body>
+</html>
